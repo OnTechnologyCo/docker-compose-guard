@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DockerSec &amp; Compose Guard — CIS/OWASP Container Security Auditor</title>
+  <meta name="description" content="Audit Dockerfile and docker-compose.yml locally for root containers, :latest tags, hardcoded secrets, privileged: true, docker.sock mounts, and public DB ports." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">CIS Docker &amp; OWASP Rules</span>
+        <span class="badge badge-green">Zero Dependencies (MIT)</span>
+        <span class="badge">Dockerfile · Compose · Kyverno</span>
+      </div>
+      <h1>DockerSec &amp; Compose Guard</h1>
+      <p class="subtitle">
+        Audit <code>Dockerfile</code> and <code>docker-compose.yml</code> locally before pushing to production. Catch <code>root</code> execution, unpinned <code>:latest</code> tags, hardcoded secrets, <code>privileged: true</code>, <code>docker.sock</code> host escapes, and publicly exposed database ports.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/OnTechnologyCo/docker-compose-guard/releases/latest" target="_blank" rel="noopener">Download v1.0.0 (.zip)</a>
+        <a class="btn btn-secondary" href="https://github.com/OnTechnologyCo/docker-compose-guard" target="_blank" rel="noopener">View CLI &amp; Kyverno Policy</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="dockerfile" type="button">1. Dockerfile Auditor</button>
+        <button class="tab" data-tab="compose" type="button">2. docker-compose.yml Auditor</button>
+      </div>
+
+      <div class="panel-grid">
+        <div>
+          <label class="label" for="codeInput" id="inputLabel">Paste Dockerfile</label>
+          <textarea id="codeInput" rows="14" spellcheck="false"></textarea>
+          <div class="controls">
+            <button id="scanBtn" class="btn btn-primary" type="button">Run Security Audit</button>
+            <button id="riskyBtn" class="btn btn-secondary" type="button">Load Vulnerable Sample</button>
+            <button id="cleanBtn" class="btn btn-secondary" type="button">Load Hardened Sample</button>
+          </div>
+        </div>
+        <div>
+          <div class="label">Live Local CIS/OWASP Result (Zero Network)</div>
+          <div id="scoreBanner" class="score-banner">Ready</div>
+          <ul id="findingsList" class="findings"></ul>
+          <pre id="rawOutput" class="code-box"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <article class="card">
+        <h3>Zero-Dependency Python CLI</h3>
+        <p>Run <code>python cli/dockersec.py Dockerfile</code> or <code>docker-compose.yml</code> in any CI pipeline with zero external packages.</p>
+      </article>
+      <article class="card">
+        <h3>Kubernetes Kyverno Policy</h3>
+        <p>Includes <code>policies/kyverno-nonroot-guard.yaml</code> to enforce non-root, non-privileged, pinned pods cluster-wide.</p>
+      </article>
+      <article class="card">
+        <h3>More OnTechnologyCo DevSecOps</h3>
+        <ul class="links-list">
+          <li><a href="https://ontechnologyco.github.io/mcp-shield-guard/" target="_blank" rel="noopener">MCP Shield &amp; Budget Guard</a></li>
+          <li><a href="https://ontechnologyco.github.io/agent-skills-guard/" target="_blank" rel="noopener">AgentSkills Audit Guard</a></li>
+          <li><a href="https://ontechnologyco.github.io/cf-x402-edge-gateway/" target="_blank" rel="noopener">CF-x402 Edge Gateway</a></li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>&copy; 2026 OnTechnologyCo &middot; DockerSec &amp; Compose Guard</span>
+    </div>
+  </footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

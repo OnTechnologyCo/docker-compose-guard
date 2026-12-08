@@ -1,0 +1,31 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: dockersec-require-hardened-pods
+  annotations:
+    policies.kyverno.io/title: Require Hardened Non-Root Pinned Containers
+    policies.kyverno.io/category: Security
+    policies.kyverno.io/severity: high
+    policies.kyverno.io/description: >-
+      Blocks privileged containers, root execution, and unpinned :latest tags in Kubernetes workloads.
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: disallow-privileged-and-latest
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+      validate:
+        message: "Containers must set allowPrivilegeEscalation=false, runAsNonRoot=true, and avoid :latest tags."
+        pattern:
+          spec:
+            securityContext:
+              runAsNonRoot: true
+            containers:
+              - image: "!*:latest"
+                securityContext:
+                  allowPrivilegeEscalation: false
+                  privileged: false
